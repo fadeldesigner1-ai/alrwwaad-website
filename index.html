@@ -2261,8 +2261,8 @@ header.site.hide{transform:translateY(-100%)}
       } else {
         var file = window.File ? new File([res.blob], fname, { type: "image/jpeg" }) : null;
         var canShare = file && navigator.canShare && navigator.canShare({ files: [file] });
-        var a2 = document.createElement("a"); a2.href = fileUrl; a2.download = fname; document.body.appendChild(a2); a2.click(); a2.remove();
-        showStatus(thumb + "<div>تم تجهيز الاستمارة رقم <b>" + REF + "</b> ✓ وحُفظت صورتها على جهازك.<br>" +
+        showStatus(thumb + "<div>تم تجهيز الاستمارة رقم <b>" + REF + "</b> ✓<br>" +
+          '<a class="dl-link" href="' + fileUrl + '" download="' + fname + '">نزّل صورة الاستمارة</a> ثم ' +
           (canShare ? '<a href="#" id="apply-share">مشاركة الصورة على واتساب</a> واختر محادثة الإدارة، أو ' : "") +
           'افتح محادثة الإدارة وأرفق الصورة التي نزلت.<br><a class="btn wa-go" href="' + url + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5zm5.5 13.4c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span>افتح واتساب الإدارة</span></a></div>', true);
         var sh = document.getElementById("apply-share");
