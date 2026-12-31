@@ -375,6 +375,18 @@ body.search-open{overflow:hidden}
 .apply-sheet select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2303788E' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 12px center;background-size:18px;padding-left:38px}
 .apply-sheet input[type=date]{min-height:50px}
 .apply-sheet textarea{min-height:110px}
+.exp-only[hidden]{display:none}
+.rates{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.rate{display:flex;flex-direction:column;gap:6px;padding:12px 12px 10px;border-radius:14px;background:#F2F8FA;border:1.5px solid var(--line);transition:border-color .25s, background .25s}
+.rate:focus-within{border-color:var(--blue);background:var(--white)}
+.rate span{font-size:14px;color:var(--blue-700);-webkit-text-stroke:.4px currentColor}
+.rate .pct{position:relative}
+.rate input{width:100%;padding:9px 30px 9px 12px;font-size:18px;text-align:left;background:var(--white)}
+.rate .pct::after{content:"%";position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:17px;pointer-events:none}
+.rate.bad{border-color:#E0703A;background:#FFF7F2}
+.rates-note{color:var(--muted);font-size:13px}
+.rate{animation:rate-in .45s var(--ease-out) both}
+@keyframes rate-in{from{opacity:0;transform:translateY(8px)}}
 .sig-pad{position:relative;height:190px;border-radius:14px;border:1.5px dashed #B9D7DF;background:#FBFDFE;overflow:hidden;touch-action:none;cursor:crosshair}
 .sig-pad canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .sig-hint{position:absolute;inset:0;display:grid;place-items:center;color:#9DBBC4;font-size:17px;pointer-events:none;transition:opacity .3s}
@@ -879,7 +891,7 @@ header.site.hide{transform:translateY(-100%)}
 
       <div class="fs-grid">
         <div class="field full"><label for="a-name">الاسم <i>*</i></label><input id="a-name" name="name" required autocomplete="name" placeholder="الاسم الثلاثي"></div>
-        <div class="field"><label for="a-dob">المواليد <i>*</i></label><input id="a-dob" name="dob" type="date" required></div>
+        <div class="field"><label for="a-dob">المواليد <i>*</i></label><input id="a-dob" name="dob" required autocomplete="off" inputmode="text" placeholder="مثال: 21 / 8 / 1994 أو 1994"></div>
         <div class="field"><label for="a-marital">الحالة الاجتماعية <i>*</i></label>
           <select id="a-marital" name="marital" required><option value="">اختر</option><option>أعزب / عزباء</option><option>متزوج / متزوجة</option><option>مطلق / مطلقة</option><option>أرمل / أرملة</option></select>
         </div>
@@ -887,9 +899,13 @@ header.site.hide{transform:translateY(-100%)}
         <div class="field full"><label for="a-subject">المادة التدريسية التي ترغب في تدريسها <i>*</i></label><input id="a-subject" name="subject" required autocomplete="off" placeholder="مثال: اللغة الإنجليزية"></div>
         <div class="field"><label for="a-gradyear">سنة التخرج <i>*</i></label><input id="a-gradyear" name="gradyear" required inputmode="numeric" maxlength="4" dir="ltr" placeholder="2018"></div>
         <div class="field"><label for="a-dept">القسم <i>*</i></label><input id="a-dept" name="dept" required autocomplete="off" placeholder="مثال: قسم اللغة الإنجليزية"></div>
-        <div class="field"><label for="a-exp">عدد سنوات خبرتك <i>*</i></label><input id="a-exp" name="exp" required inputmode="numeric" maxlength="2" dir="ltr" placeholder="0"></div>
+        <div class="field"><label for="a-exp">عدد سنوات خبرتك <i>*</i></label><select id="a-exp" name="exp" required><option value="">اختر</option><option value="0">بدون خبرة</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option></select></div>
         <div class="field"><label for="a-phone">رقم التواصل <i>*</i></label><input id="a-phone" name="phone" type="tel" required dir="ltr" inputmode="tel" autocomplete="tel" placeholder="07XX XXX XXXX"></div>
-        <div class="field full"><label for="a-prev">مكان العمل السابق / نسب النجاح المحققة لكل سنة</label><textarea id="a-prev" name="prev" maxlength="600" placeholder="مثال:&#10;مدرسة النور الأهلية — ٢٠٢٣: ٩٤٪ ، ٢٠٢٤: ٩٧٪"></textarea></div>
+        <div class="field full exp-only" hidden><label for="a-prev">مكان العمل السابق</label><input id="a-prev" name="prev" autocomplete="off" maxlength="160" placeholder="مثال: مدرسة النور الأهلية"></div>
+        <div class="field full exp-only rates-field" hidden><span class="lbl" id="a-rates-l">نسب النجاح المحققة لكل سنة <i>*</i></span>
+          <div class="rates" id="rates" aria-labelledby="a-rates-l"></div>
+          <small class="rates-note" id="rates-note" hidden>تظهر آخر ١٠ سنوات كحد أقصى.</small>
+        </div>
         <div class="field full sig-field"><span class="lbl" id="a-sig-l">التوقيع <i>*</i></span>
           <div class="sig-pad" id="sig-pad" aria-labelledby="a-sig-l">
             <canvas id="sig-canvas" aria-label="مربع التوقيع، وقّع بإصبعك أو بالفأرة"></canvas>
@@ -1923,7 +1939,7 @@ header.site.hide{transform:translateY(-100%)}
    3) تُحفظ الصورة على Cloudflare برابط سري، ويُفتح واتساب الإدارة مع البيانات والرابط
    ============================================================ */
 (function(){
-  var ADMIN_WHATSAPP = "9647744447979";   /* رقم واتساب الإدارة بالصيغة الدولية بدون + */
+  var ADMIN_WHATSAPP = "9647727147946";   /* رقم واتساب الإدارة بالصيغة الدولية بدون + (رقم تجريبي حالياً) */
 
   var form = document.getElementById("apply-form");
   if (!form) return;
@@ -1936,14 +1952,33 @@ header.site.hide{transform:translateY(-100%)}
   function academicYear(d){ var y = d.getFullYear(); return d.getMonth() >= 5 ? [y, y + 1] : [y - 1, y]; }
   function newRef(){ var d = new Date(), p = function(n){ return String(n).padStart(2, "0"); }; return "RT-" + String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) + "-" + Math.floor(1000 + Math.random() * 9000); }
   var REF = newRef();
-  function fmtDate(v){ if (!v) return ""; var d = new Date(v + "T00:00:00"); return isNaN(d) ? "" : d.toLocaleDateString("ar-IQ", { year: "numeric", month: "long", day: "numeric" }); }
+  var ORD = ["الأولى", "الثانية", "الثالثة", "الرابعة", "الخامسة", "السادسة", "السابعة", "الثامنة", "التاسعة", "العاشرة"];
+  var MAX_RATES = 10;
   function expText(n){ n = parseInt(n, 10); if (isNaN(n)) return ""; if (n === 0) return "بدون خبرة سابقة"; if (n === 1) return "سنة واحدة"; if (n === 2) return "سنتان"; if (n <= 10) return ar(n) + " سنوات"; return ar(n) + " سنة"; }
   function toLatin(v){ return String(v || "").replace(/[٠-٩]/g, function(d){ return String(d.charCodeAt(0) - 1632); }).replace(/[۰-۹]/g, function(d){ return String(d.charCodeAt(0) - 1776); }); }
   function data(){
     var f = form.elements, g = function(n){ return (f[n] && f[n].value || "").trim(); };
-    return { name: g("name"), dob: g("dob"), marital: g("marital"), address: g("address"), subject: g("subject"),
-             gradyear: toLatin(g("gradyear")), dept: g("dept"), exp: toLatin(g("exp")), phone: toLatin(g("phone")), prev: g("prev") };
+    var rates = Array.prototype.map.call(form.querySelectorAll(".rate input"), function(el){ return toLatin(el.value.trim()).replace(/[^\d.]/g, ""); });
+    return { name: g("name"), dob: toLatin(g("dob")), marital: g("marital"), address: g("address"), subject: g("subject"),
+             gradyear: toLatin(g("gradyear")), dept: g("dept"), exp: g("exp"), phone: toLatin(g("phone")), prev: g("prev"), rates: rates };
   }
+
+  /* ---------- نسب النجاح: خانة لكل سنة خبرة ---------- */
+  var expSel = form.elements.exp, ratesBox = document.getElementById("rates"), ratesNote = document.getElementById("rates-note");
+  function buildRates(){
+    var n = parseInt(expSel.value, 10) || 0, show = Math.min(n, MAX_RATES);
+    form.querySelectorAll(".exp-only").forEach(function(el){ el.hidden = n === 0; });
+    ratesNote.hidden = n <= MAX_RATES;
+    var old = Array.prototype.map.call(ratesBox.querySelectorAll("input"), function(i){ return i.value; });
+    var html = "";
+    for (var i = 0; i < show; i++){
+      html += '<label class="rate"><span>السنة ' + ORD[i] + '</span><span class="pct"><input type="text" inputmode="decimal" maxlength="5" dir="ltr" placeholder="95" aria-label="نسبة النجاح في السنة ' + ORD[i] + '" value="' + (old[i] || "").replace(/"/g, "") + '"></span></label>';
+    }
+    ratesBox.innerHTML = html;
+  }
+  expSel.addEventListener("change", buildRates);
+  buildRates();
+  ratesBox.addEventListener("input", function(e){ var r = e.target.closest(".rate"); if (r) r.classList.remove("bad"); });
 
   /* ---------- مربع التوقيع ---------- */
   var pad = document.getElementById("sig-pad"), sc = document.getElementById("sig-canvas"), sx = sc.getContext("2d");
@@ -2068,20 +2103,42 @@ header.site.hide{transform:translateY(-100%)}
     }
     section("١", "المعلومات الشخصية");
     row([["الاسم", d.name]]);
-    row([["المواليد", fmtDate(d.dob)], ["الحالة الاجتماعية", d.marital], ["رقم التواصل", d.phone, true]]);
+    row([["المواليد", d.dob, true], ["الحالة الاجتماعية", d.marital], ["رقم التواصل", d.phone, true]]);
     row([["عنوان السكن / أقرب نقطة دالة", d.address]]);
     y += 16;
     section("٢", "المؤهل والخبرة");
     row([["المادة التدريسية التي يرغب في تدريسها", d.subject]]);
     row([["سنة التخرج", d.gradyear ? ar(d.gradyear) : ""], ["القسم", d.dept], ["عدد سنوات الخبرة", expText(d.exp)]]);
     y += 16;
-    section("٣", "مكان العمل السابق ونسب النجاح المحققة");
-    var lines = d.prev ? wrapLines(d.prev, 1072, 25).slice(0, 7) : [];
-    var boxH = Math.max(118, 34 + lines.length * 38 + 20);
-    rr(80, y, 1080, boxH, 16, "#FAFDFE", C.line);
-    if (lines.length) lines.forEach(function(l, i){ t(l, 1136, y + 50 + i * 38, 25, C.ink, "right"); });
-    else t("لا يوجد", 1136, y + 66, 25, "#B9CDD3", "right");
-    y += boxH + 26;
+    section("٣", "الخبرة السابقة ونسب النجاح");
+    var nExp = parseInt(d.exp, 10) || 0;
+    if (!nExp){
+      rr(80, y, 1080, 96, 16, "#FAFDFE", C.line);
+      t("لا توجد خبرة سابقة", 1136, y + 60, 25, "#9DB6BE", "right");
+      y += 96 + 26;
+    } else {
+      row([["مكان العمل السابق", d.prev]]);
+      y += 10;
+      var rates = d.rates.slice(0, MAX_RATES), cols = 5, gap = 16, bw = (1080 - gap * (cols - 1)) / cols, bh2 = 96;
+      rates.forEach(function(rv, i){
+        var col = i % cols, rowI = Math.floor(i / cols);
+        var bx = 1160 - (col + 1) * bw - col * gap, byy = y + rowI * (bh2 + gap);
+        rr(bx, byy, bw, bh2, 16, C.blue50, null);
+        t("السنة " + ORD[i], bx + bw - 18, byy + 34, 19, C.blue7, "right", { weight: 0.7 });
+        var num = parseFloat(rv);
+        t(isNaN(num) ? "—" : ar(num) + "٪", bx + bw - 18, byy + 76, 32, isNaN(num) ? "#B9CDD3" : C.ink, "right", { weight: 1.2 });
+        if (!isNaN(num)){ ctx.fillStyle = "#D5E9EE"; ctx.fillRect(bx + 18, byy + bh2 - 14, bw - 36, 5); ctx.fillStyle = C.green; ctx.fillRect(bx + bw - 18 - (bw - 36) * Math.min(1, num / 100), byy + bh2 - 14, (bw - 36) * Math.min(1, num / 100), 5); }
+      });
+      var rowsN = Math.ceil(rates.length / cols);
+      y += rowsN * (bh2 + gap);
+      var nums = rates.map(parseFloat).filter(function(v){ return !isNaN(v); });
+      if (nums.length > 1){
+        var avg = nums.reduce(function(a, b){ return a + b; }, 0) / nums.length;
+        t("معدل نسب النجاح: " + ar(Math.round(avg * 10) / 10) + "٪", 1160, y + 30, 23, C.green, "right", { weight: 0.9 });
+        y += 44;
+      }
+      y += 14;
+    }
 
     /* التوقيع والاستخدام الرسمي */
     var by = Math.max(y, 1418), bh = Math.min(200, H - 140 - by);
@@ -2116,13 +2173,18 @@ header.site.hide{transform:translateY(-100%)}
     var d = data(), f = form.elements, first = null, now = new Date().getFullYear();
     function check(el, ok, msg){ setErr(el, ok ? "" : msg); if (!ok && !first) first = el; }
     check(f.name, d.name.split(/\s+/).filter(Boolean).length >= 2, "اكتب الاسم الثلاثي");
-    check(f.dob, !!d.dob && new Date(d.dob) < new Date(), "اختر تاريخ الميلاد");
+    var by4 = (d.dob.match(/(19|20)\d{2}/) || [])[0];
+    check(f.dob, !!by4 && +by4 <= now - 16, "اكتب المواليد، ويجب أن تحتوي على السنة، مثال: 1994");
     check(f.marital, !!d.marital, "اختر الحالة الاجتماعية");
     check(f.address, d.address.length >= 4, "اكتب عنوان السكن وأقرب نقطة دالة");
     check(f.subject, d.subject.length >= 2, "اكتب المادة التي ترغب في تدريسها");
     check(f.gradyear, /^\d{4}$/.test(d.gradyear) && +d.gradyear >= 1960 && +d.gradyear <= now, "اكتب سنة التخرج، مثال: 2018");
     check(f.dept, d.dept.length >= 2, "اكتب القسم");
-    check(f.exp, /^\d{1,2}$/.test(d.exp), "اكتب عدد سنوات الخبرة (0 إن لم توجد)");
+    check(f.exp, d.exp !== "", "اختر عدد سنوات الخبرة");
+    var badRate = false;
+    form.querySelectorAll(".rate").forEach(function(r){ var v = toLatin(r.querySelector("input").value.trim()), n = parseFloat(v); var ok = v !== "" && !isNaN(n) && n >= 0 && n <= 100; r.classList.toggle("bad", !ok); if (!ok) badRate = true; });
+    var ratesField = form.querySelector(".rates-field");
+    if (!ratesField.hidden) check(ratesBox, !badRate, "اكتب نسبة النجاح لكل سنة (من 0 إلى 100)");
     check(f.phone, /^(07\d{9}|9647\d{9})$/.test(d.phone.replace(/[^\d]/g, "")), "رقم التواصل غير صحيح، مثال: 07701234567");
     check(pad, hasSignature(), "وقّع في المربع بإصبعك أو بالفأرة");
     return first;
@@ -2139,9 +2201,11 @@ header.site.hide{transform:translateY(-100%)}
       "الاسم: " + d.name,
       "المادة: " + d.subject,
       "سنة التخرج / القسم: " + d.gradyear + " / " + d.dept,
-      "سنوات الخبرة: " + d.exp,
+      "سنوات الخبرة: " + (d.exp === "0" ? "بدون خبرة" : d.exp),
+      d.exp !== "0" && d.rates.length ? "نسب النجاح: " + d.rates.map(function(r){ return r + "%"; }).join(" ، ") : "",
       "رقم التواصل: " + d.phone
     ];
+    lines = lines.filter(function(l){ return l !== ""; });
     if (link) lines.push("", "صورة الاستمارة:", link); else lines.push("", "(صورة الاستمارة مرفقة)");
     return lines.join("\n");
   }
