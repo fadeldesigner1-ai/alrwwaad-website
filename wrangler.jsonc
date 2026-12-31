@@ -1,8 +1,12 @@
 {
-  // إعداد Cloudflare: موقع ثابت، كل ملفات المستودع هي ملفات الموقع
+  // إعداد Cloudflare: ملفات الموقع + عامل صغير لاستمارة التقديم (worker.js)
   "name": "alrwwaad",
+  "main": "worker.js",
   "compatibility_date": "2025-09-01",
   "assets": {
-    "directory": "./"
-  }
+    "directory": "./",
+    "binding": "ASSETS"
+  },
+  // مكان حفظ صور استمارات التقديم (Workers KV، مجاني). ينشئه Cloudflare تلقائياً عند النشر.
+  "kv_namespaces": [{ "binding": "FORMS" }]
 }

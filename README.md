@@ -10,6 +10,11 @@
 - `favicon.ico`, `site.webmanifest` — أيقونة الموقع.
 - `robots.txt`, `sitemap.xml` — لمحركات البحث.
 - `_headers` — إعدادات التخزين المؤقت في Cloudflare.
+- `worker.js` — عامل Cloudflare لاستمارة التقديم: يحفظ صورة الاستمارة (A4) ويعطي رابطاً سرياً يُرسل لواتساب الإدارة. الصور تُحذف تلقائياً بعد 180 يوماً.
+- `wrangler.jsonc` — إعداد النشر على Cloudflare.
+
+## رقم واتساب الإدارة
+في `index.html` ابحث عن `ADMIN_WHATSAPP` وضع الرقم بالصيغة الدولية بدون + (مثال: 9647701234567).
 
 ## إعداد Cloudflare Pages
 - Framework preset: None
