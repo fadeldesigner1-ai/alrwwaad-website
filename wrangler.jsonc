@@ -1,0 +1,8 @@
+{
+  // إعداد Cloudflare: موقع ثابت، كل ملفات المستودع هي ملفات الموقع
+  "name": "alrwwaad",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./"
+  }
+}
